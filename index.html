@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <title>Stockly — Inventory Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='18' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Stockly home">
+        <span class="brand-mark">S</span>
+        <span>Stockly</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="Inventory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          <span>Inventory</span>
+        </button>
+        <button class="nav-item" data-page="Models">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0114 0v2"/></svg>
+          <span>Models</span>
+        </button>
+        <button class="nav-item" data-page="Orders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2l2 4h8l2-4"/><path d="M4 6h16l-2 16H6L4 6z"/><path d="M9 10v8M15 10v8"/></svg>
+          <span>Orders</span>
+        </button>
+      </nav>
+
+      <button class="nav-item settings" data-page="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2H9v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9A1.7 1.7 0 003 14H2.8v-4H3a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 6 5.2l.1.1a1.7 1.7 0 001.9.3A1.7 1.7 0 009 4V3.8h6V4a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search inventory..." autocomplete="off" />
+        </div>
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="profile" aria-label="Open profile menu">
+          <span class="avatar">JS</span>
+          <span class="profile-copy"><strong>Jordan Smith</strong><small>Store Manager</small></span>
+          <svg viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg>
+        </button>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <button id="addItemButton" class="primary-button">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Add new item
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+            <div><p>Total products</p><strong id="totalProducts">0</strong><small><span class="positive">+8.2%</span> from last month</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg></div>
+            <div><p>Stock value</p><strong id="stockValue">$0</strong><small><span class="positive">+12.5%</span> from last month</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M12 9v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <div><p>Low stock</p><strong id="lowStock">0</strong><small><span class="warning">Needs attention</span></small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-3 6.3"/><path d="M20 4v8h-8"/></svg></div>
+            <div><p>Out of stock</p><strong id="outOfStock">0</strong><small><span class="negative">Immediate action</span></small></div>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div>
+              <h2>Recent inventory</h2>
+              <p id="itemCount">0 items</p>
+            </div>
+            <div class="filters">
+              <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Audio">Audio</option>
+                <option value="Home">Home</option>
+              </select>
+              <button id="exportButton" class="secondary-button">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Stock</th><th>Status</th><th>Price</th><th></th></tr></thead>
+              <tbody id="inventoryRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div><p class="eyebrow">Inventory</p><h2 id="modalTitle">Add new item</h2></div>
+          <button id="closeModal" class="icon-button" aria-label="Close modal">×</button>
+        </div>
+        <form id="itemForm">
+          <label>Product name<input name="name" required placeholder="e.g. Wireless Keyboard" /></label>
+          <div class="form-row">
+            <label>SKU<input name="sku" required placeholder="e.g. EL-1042" /></label>
+            <label>Category<select name="category" required><option>Electronics</option><option>Accessories</option><option>Audio</option><option>Home</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>Stock quantity<input name="stock" type="number" min="0" required value="0" /></label>
+            <label>Price ($)<input name="price" type="number" min="0" step="0.01" required value="0" /></label>
+          </div>
+          <div class="modal-actions"><button type="button" id="cancelModal" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Add item</button></div>
+        </form>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
